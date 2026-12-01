@@ -1,0 +1,28 @@
+{
+	"folders": [
+		{
+			"path": "../../Users/Admin/OneDrive/Documents/groupo"
+		},
+		{
+			"path": "../../Users/Admin/Downloads/cctv_inventory_postgres_with_app_config"
+		},
+		{
+			"path": "../../Jetty"
+		},
+		{
+			"path": "../../CLORIBEL/siguro_project"
+		},
+		{
+			"path": "../../CLORIBEL/SIMULATION"
+		},
+		{
+			"path": "../../CLORIBEL/BSFL"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "BSFL"
+	}
+}

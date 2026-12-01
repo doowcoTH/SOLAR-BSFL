@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLAR-BSFL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="assets/logo.png" class="logo"
+                 onerror="this.style.display='none'" alt="Logo">
+            <div>
+                <h2>SOLAR-BSFL</h2>
+                <small>Smart Monitoring System</small>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+            <button class="nav-btn" data-page="simulation">◉ Simulation</button>
+            <button class="nav-btn" data-page="relay">⚡ Relay Monitoring</button>
+            <button class="nav-btn" data-page="lcd">▣ LCD Display</button>
+            <button class="nav-btn" data-page="history">▤ History</button>
+            <button class="nav-btn" data-page="settings">⚙ Settings / Rules</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span> Simulation Online
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>SOLAR-BSFL Control and Monitoring</p>
+            </div>
+            <span class="system-badge">● SYSTEM ONLINE</span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+            <div class="cards">
+                <div class="sensor-card">
+                    <span>Temperature</span>
+                    <h2 id="temperatureDisplay">38.5°C</h2>
+                    <small>Substrate Temperature</small>
+                </div>
+
+                <div class="sensor-card">
+                    <span>Moisture</span>
+                    <h2 id="moistureDisplay">82%</h2>
+                    <small>Substrate Moisture</small>
+                </div>
+
+                <div class="sensor-card">
+                    <span>Solar Voltage</span>
+                    <h2 id="solarDisplay">12.8 V</h2>
+                    <small>Solar Input</small>
+                </div>
+
+                <div class="sensor-card">
+                    <span>Battery</span>
+                    <h2 id="batteryDisplay">78%</h2>
+                    <small>Battery Capacity</small>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>System Overview</h2>
+                <div class="cards">
+                    <div class="status-box">
+                        <span>Fan Relay</span>
+                        <h2 id="dashboardFan">OFF</h2>
+                    </div>
+
+                    <div class="status-box">
+                        <span>Misting Relay</span>
+                        <h2 id="dashboardMist">OFF</h2>
+                    </div>
+
+                    <div class="status-box">
+                        <span>Fuzzy Output</span>
+                        <h2 id="dashboardOutput">0%</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Latest Recommendation</h2>
+                <p id="recommendation">Run simulation to evaluate substrate conditions.</p>
+            </div>
+        </section>
+
+        <!-- SIMULATION -->
+        <section class="page" id="simulation">
+            <div class="panel">
+                <h2>Manual Sensor Simulation</h2>
+                <p class="muted">Input simulated sensor readings.</p>
+
+                <div class="input-grid">
+                    <div>
+                        <label>Temperature (°C)</label>
+                        <input id="temp" type="number" value="38.5" step="0.1">
+                    </div>
+
+                    <div>
+                        <label>Moisture (%)</label>
+                        <input id="moisture" type="number" value="82">
+                    </div>
+
+                    <div>
+                        <label>Solar Voltage (V)</label>
+                        <input id="solar" type="number" value="12.8" step="0.1">
+                    </div>
+
+                    <div>
+                        <label>Battery (%)</label>
+                        <input id="battery" type="number" value="78">
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button class="primary" id="runButton">Run Simulation</button>
+                    <button class="secondary" id="resetButton">Reset Inputs</button>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="panel output-panel">
+                    <span>Fuzzy Fan Output</span>
+                    <h1 id="fuzzyOutput">0%</h1>
+                    <p id="fanRecommendation">Waiting for simulation</p>
+                </div>
+
+                <div class="panel output-panel">
+                    <span>Moisture Assessment</span>
+                    <h1 id="moistureAssessment">--</h1>
+                    <p id="mistRecommendation">Waiting for simulation</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Active Rules</h2>
+                <div id="activeRules" class="rules-list">
+                    Run simulation to view activated rules.
+                </div>
+            </div>
+        </section>
+
+        <!-- RELAY -->
+        <section class="page" id="relay">
+            <div class="cards">
+                <div class="panel">
+                    <h2>Ventilation Fan</h2>
+                    <div id="fanStatus" class="relay-status off">OFF</div>
+                    <p id="fanDesc">Fan inactive</p>
+                </div>
+
+                <div class="panel">
+                    <h2>Misting System</h2>
+                    <div id="mistStatus" class="relay-status off">OFF</div>
+                    <p id="mistDesc">Misting inactive</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Relay Control Information</h2>
+                <p>Relay indicators currently represent simulated outputs.
+                    They do not control physical hardware.</p>
+            </div>
+        </section>
+
+        <!-- LCD -->
+        <section class="page" id="lcd">
+            <div class="panel">
+                <h2>Virtual LCD – 16 × 2</h2>
+
+                <div class="lcd">
+                    <div id="lcd1">SOLAR-BSFL</div>
+                    <div id="lcd2">SYSTEM READY</div>
+                </div>
+
+                <p class="muted">Simulated LCD display</p>
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="page" id="history">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Simulation History</h2>
+                    <button id="clearHistoryButton" class="danger">
+                        Clear History
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Temp</th>
+                                <th>Moisture</th>
+                                <th>Fan</th>
+                                <th>Misting</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+
+            <div class="panel">
+                <h2>Fuzzy Logic Configuration</h2>
+                <p class="muted">
+                    Manage the rules used by the fan control simulation.
+                </p>
+
+                <div class="settings-grid">
+                    <div>
+                        <label>Low Fan Output (%)</label>
+                        <input id="lowOutput" type="number" min="0" max="100">
+                    </div>
+
+                    <div>
+                        <label>Moderate Fan Output (%)</label>
+                        <input id="moderateOutput" type="number" min="0" max="100">
+                    </div>
+
+                    <div>
+                        <label>High Fan Output (%)</label>
+                        <input id="highOutput" type="number" min="0" max="100">
+                    </div>
+
+                    <div>
+                        <label>Fan Activation Output (%)</label>
+                        <input id="fanActivation" type="number" min="0" max="100">
+                    </div>
+                </div>
+
+                <h3>Fuzzy Rule Table</h3>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Temperature</th>
+                                <th>Moisture</th>
+                                <th>Fan Output</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rulesTable"></tbody>
+                    </table>
+                </div>
+
+                <div class="button-row">
+                    <button class="primary" id="addRuleButton">+ Add Rule</button>
+                    <button class="primary" id="saveRulesButton">Save Rules</button>
+                    <button class="secondary" id="resetRulesButton">Reset Rules</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Misting Configuration</h2>
+                <p class="muted">
+                    Configure the substrate moisture threshold for the
+                    simulated misting relay.
+                </p>
+
+                <div class="settings-grid">
+                    <div>
+                        <label>Misting ON Below Moisture (%)</label>
+                        <input id="mistThreshold" type="number" min="0" max="100">
+                    </div>
+                </div>
+
+                <p id="mistSettingDescription"></p>
+
+                <button class="primary" id="saveMistButton">
+                    Save Misting Settings
+                </button>
+            </div>
+
+            <div class="panel">
+                <h2>Configuration Information</h2>
+                <p>Changes are stored in the browser's local storage.</p>
+                <p>Fan outputs are evaluated through weighted fuzzy
+                    rule activation and a weighted average.</p>
+                <p>Misting is simulated using a configurable moisture threshold.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
+s
